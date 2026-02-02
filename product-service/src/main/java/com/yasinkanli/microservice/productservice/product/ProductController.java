@@ -13,10 +13,13 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/v1/products")
-@RequiredArgsConstructor
 public class ProductController{
 
   private final ProductService productService;
+
+  public ProductController(ProductService productService) {
+    this.productService = productService;
+  }
 
   @GetMapping(value = "/{productId}", produces= MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<ProductResponse> getProduct(@PathVariable Long productId) throws Exception{

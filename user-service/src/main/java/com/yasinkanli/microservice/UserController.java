@@ -1,5 +1,6 @@
 package com.yasinkanli.microservice;
 
+import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -13,10 +14,13 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/v1/users")
-@RequiredArgsConstructor
 public class UserController{
 
   private final UserService userService;
+
+  public UserController(UserService userService) {
+    this.userService = userService;
+  }
 
   @GetMapping(value = "/{productId}", produces= MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<UserResponse> getProduct(@PathVariable Long userId) throws Exception{
